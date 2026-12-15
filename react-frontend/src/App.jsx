@@ -2,6 +2,8 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 
+const API_BASE_URL = import.meta.env.VITE_API_URL
+
 function App() {
   const [reports, setReports] = useState([])
   const [loading, setLoading] = useState(false)
@@ -22,7 +24,7 @@ function App() {
       setLoading(true)
       setError('')
 
-      const response = await fetch('/api/reports')
+      const response = await fetch(`${API_BASE_URL}/api/reports`)
 
       if (!response.ok) {
         throw new Error('Unable to load incident reports.')
@@ -54,7 +56,7 @@ function App() {
     e.preventDefault()
 
     try {
-      const response = await fetch('/api/reports', {
+      const response = await fetch(`${API_BASE_URL}/api/reports`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -85,7 +87,7 @@ function App() {
   // UPDATE REPORT STATUS
   async function updateStatus(id, status) {
     try {
-      const response = await fetch(`/api/reports/${id}`, {
+      const response = await fetch(`${API_BASE_URL}/api/reports/${id}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -112,7 +114,7 @@ function App() {
     if (!confirmDelete) return
 
     try {
-      const response = await fetch(`/api/reports/${id}`, {
+      const response = await fetch(`${API_BASE_URL}/api/reports/${id}`, {
         method: 'DELETE',
       })
 
