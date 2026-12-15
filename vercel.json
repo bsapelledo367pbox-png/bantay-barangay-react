@@ -1,15 +1,6 @@
-{
-  "buildCommand": "echo 'Skipping frontend build'",
-  "installCommand": "cd server && npm install",
-  "routes": [
-    {
-      "src": "/api/(.*)",
-      "dest": "server/server.js"
-    },
-    {
-      "src": "/(.*)",
-      "dest": "client/$1"
-    }
-  ]
-}
 
+{
+  "installCommand": "npm install",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist"
+}
